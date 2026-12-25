@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>MebelAR | Premium Furniture</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#">
+      <span>MEbelAR</span>
+      <small>PREMIUM FURNITURE</small>
+    </a>
+
+    <button class="burger-toggle" id="burger-toggle" aria-label="Menyuni ochish">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav id="nav-links">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#catalog">Katalog</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+
+    <div class="header-actions">
+      <input id="search-input" type="search" placeholder="Mebel qidirish...">
+      <button onclick="showFavorites()" aria-label="Sevimlilar">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <button onclick="toggleCart()" aria-label="Savatcha">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cart-counter">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="gold-label">PREMIUM FURNITURE COLLECTION</p>
+        <h1>UYINGIZGA <span>HASHAMAT</span> BAG‘ISHlang</h1>
+        <p>Qulaylik, sifat va zamonaviy dizayn — barchasi MebelAR’da.</p>
+        <a href="#catalog" class="gold-button">Katalogni ko‘rish</a>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <p class="gold-label">BIZNING MAHSULOTLAR</p>
+        <h2>MEbel <span>KATALOGI</span></h2>
+        <p>O‘zingizga mos mebelni tanlang</p>
+      </div>
+
+      <div class="category-buttons">
+        <button class="active" data-category="all">Barchasi</button>
+        <button data-category="divan">Divanlar</button>
+        <button data-category="shkaf">Shkaflar</button>
+      </div>
+
+      <div class="products-grid" id="products-grid"></div>
+      <p id="no-products" class="empty-msg" hidden>
+        Mahsulot topilmadi.
+      </p>
+    </section>
+
+    <section class="about-section" id="about">
+      <p class="gold-label">MEbelAR HAQIDA</p>
+      <h2>QULAYLIK VA <span>SIFAT</span></h2>
+      <p>
+        MebelAR — uyingiz uchun zamonaviy, qulay va chiroyli mebellar
+        katalogi. Har bir mahsulotni ko‘rib, savatchaga qo‘shishingiz mumkin.
+      </p>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <p class="gold-label">BIZ BILAN BOG‘LANING</p>
+      <h2>ALOQA</h2>
+      <p>Buyurtma va savollar uchun biz bilan bog‘laning.</p>
+      <a href="tel:+996000000000" class="gold-button">
+        <i class="fa-solid fa-phone"></i> Qo‘ng‘iroq qilish
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 MebelAR — Premium Furniture</p>
+  </footer>
+
+
+<section class="contact-section" id="contact">
+  <p class="gold-label">BIZ BILAN BOG‘LANING</p>
+  <h2>ALOQA <span>MARKAZI</span></h2>
+  <p class="contact-description">
+    Buyurtma berish va maslahat olish uchun biz bilan bog‘laning.
+  </p>
+
+  <div class="contact-cards">
+
+    <!-- TELEFON -->
+    <a href="tel:+996XXXXXXXXX" class="contact-card">
+      <div class="contact-icon">
+        <i class="fa-solid fa-phone"></i>
+      </div>
+      <h3>TELEFON</h3>
+      <p>+996 XXX XXX XXX</p>
+      <span>Qo‘ng‘iroq qilish</span>
+    </a>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/996XXXXXXXXX"
+       target="_blank" rel="noopener noreferrer"
+       class="contact-card">
+      <div class="contact-icon">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      <h3>WHATSAPP</h3>
+      <p>Bizga WhatsApp orqali yozing</p>
+      <span>Xabar yuborish</span>
+    </a>
+
+    <!-- TELEGRAM -->
+    <a href="https://t.me/USERNAME"
+       target="_blank" rel="noopener noreferrer"
+       class="contact-card">
+      <div class="contact-icon">
+        <i class="fa-brands fa-telegram"></i>
+      </div>
+      <h3>TELEGRAM</h3>
+      <p>Bizning Telegram profilimiz</p>
+      <span>Telegramga o‘tish</span>
+    </a>
+
+  </div>
+</section>
+
+
+  <!-- SAVATCHA -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="toggleCart()">×</button>
+      <h2>SAVATCHA</h2>
+      <div id="cart-items-list"></div>
+      <h3>Jami: <span id="cart-total-price">0</span> сом</h3>
+      <button class="gold-button" onclick="openCheckout()">
+        Buyurtma berish
+      </button>
+    </div>
+  </div>
+
+
+
+  <!-- BUYURTMA -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCheckout()">×</button>
+      <h2>BUYURTMA MA'LUMOTLARI</h2>
+
+      <form id="checkout-form">
+        <input id="customer-name" type="text"
+               placeholder="Ismingiz" required>
+        <input id="customer-phone" type="tel"
+               placeholder="Telefon raqamingiz" required>
+        <input id="customer-address" type="text"
+               placeholder="Manzilingiz" required>
+        <h3>Jami: <span id="checkout-total-price">0</span> сом</h3>
+        <button class="gold-button" type="submit">Buyurtmani tasdiqlash</button>
+      </form>
+      <p id="order-message"></p>
+    </div>
+  </div>
+
+</body>
+</html>
